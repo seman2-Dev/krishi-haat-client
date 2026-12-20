@@ -12,6 +12,9 @@
 ## Verify yourself
 `npm ci && npm run verify && npm run test:e2e`
 
+## npm audit (reported, NOT fixed)
+`npm audit` (2026-12-20) reports 3 findings: postcss <= 8.5.22 (high, nested inside `next`), zod < 4.6.6 (high) and one moderate. `npm audit fix --force` would force breaking upgrades (Next major / zod 4), which I did not apply without approval; the server also pins zod 3. I have not assessed exploitability beyond reading the advisory titles. Decide on upgrades in a later phase.
+
 ## Known limits
 - E2E uses a mock API; nothing here has been tested against the real server, real BetterAuth/MongoDB, HTTPS cookies or CORS.
 - `/login` and `/register` are placeholders (Phase 5), so the guard's redirect lands on a "Not built yet" page.
