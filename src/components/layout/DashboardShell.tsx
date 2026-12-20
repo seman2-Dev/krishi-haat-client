@@ -74,11 +74,11 @@ export function DashboardShell({ role, children }: { role: Role; children: React
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/95 px-4 backdrop-blur sm:px-6">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}><Menu aria-hidden /></Button>
-            <span className="font-display text-lg font-semibold capitalize">{role} dashboard</span>
+            <span className="whitespace-nowrap font-display text-base font-semibold capitalize sm:text-lg">{role} dashboard</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-full text-ink-muted" aria-hidden><Bell className="size-5" /></span>
-            {user ? <><span className="hidden max-w-40 truncate text-sm font-semibold sm:inline">{user.name}</span><StatusBadge kind="role" value={user.role} /></> : null}
+            <span className="hidden size-9 place-items-center rounded-full text-ink-muted sm:grid" aria-hidden><Bell className="size-5" /></span>
+            {user ? <><span className="hidden max-w-40 truncate text-sm font-semibold sm:inline">{user.name}</span><StatusBadge kind="role" value={user.role} className="hidden sm:inline-flex" /></> : null}
             <Button asChild variant="outline" size="sm"><Link href="/">Back to site</Link></Button>
           </div>
         </header>

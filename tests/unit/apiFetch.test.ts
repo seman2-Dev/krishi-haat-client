@@ -50,7 +50,7 @@ describe('apiFetch', () => {
   });
   it('does not leak raw non-JSON bodies into the error message', async () => {
     const { api } = setup([new Response('<html>stack trace secret</html>', { status: 500 })]);
-    const err = await api('/x').catch((e: unknown) => e as ApiClientError);
+    const err = (await api('/x').catch((e: unknown) => e)) as ApiClientError;
     expect(err.message).not.toContain('secret');
     expect(err.status).toBe(500);
   });
