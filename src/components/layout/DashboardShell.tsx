@@ -1,0 +1,89 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Bell, CreditCard, LayoutDashboard, Menu, PanelLeftClose, PanelLeftOpen, Plus, ShoppingBag, Sprout, User, Users, X } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { useAuth } from '@/components/auth/AuthProvider';
+import { StatusBadge } from '@/components/common/StatusBadge';
+import { Button } from '@/components/ui/button';
+import type { Role } from '@/lib/auth/roles';
+import { DASHBOARD_NAV } from '@/lib/constants/nav';
+import { cn } from '@/lib/utils';
+import { Logo } from './Logo';
+
+const ICONS: Record<string, typeof User> = { layout: LayoutDashboard, bag: ShoppingBag, card: CreditCard, user: User, sprout: Sprout, plus: Plus, users: Users };
+
+function NavList({ role, collapsed, onNavigate }: { role: Role; collapsed: boolean; onNavigate?: () => void }) {
+  const pathname = usePathname();
+  return (
+    <ul className="space-y-1" aria-label={`${role} navigation`}>
+      {DASHBOARD_NAV[role].map((item) => {
+        const Icon = ICONS[item.icon] ?? LayoutDashboard;
+        const active = pathname === item.href;
+        if (!item.built) {
+          return (
+            <li key={item.href}>
+              <span aria-disabled="true" title="Coming in a later phase" className="flex cursor-not-allowed items-center gap-3 rounded-md px-3 py-2.5 text-sm font-semibold text-ink-muted opacity-70">
+                <Icon aria-hidden className="size-5 shrink-0" />
+                {collapsed ? <span className="sr-only">{item.label} (coming soon)</span> : <><span className="flex-1">{item.label}</span><span className="rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-bold">Soon</span></>}
+              </span>
+            </li>
+          );
+        }
+        return (
+          <li key={item.href}>
+            <Link href={item.href} onClick={onNavigate} aria-current={active ? 'page' : undefined} title={collapsed ? item.label : undefined}
+              className={cn('flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-semibold', active ? 'bg-primary text-primary-foreground' : 'hover:bg-muted')}>
+              <Icon aria-hidden className="size-5 shrink-0" />
+              {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function DashboardShell({ role, children }: { role: Role; children: ReactNode }) {
+  const { user } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+
+  return (
+    <div className="flex min-h-screen bg-background" data-testid="dashboard-shell">
+      <aside aria-label="Dashboard sidebar" className={cn('sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-surface p-3 transition-[width] md:flex', collapsed ? 'w-[4.5rem]' : 'w-64')}>
+        <div className="mb-4 flex h-12 items-center px-1">{collapsed ? <Link href="/" aria-label="KrishiHaat home" className="font-display text-xl font-bold text-primary">K</Link> : <Logo />}</div>
+        <NavList role={role} collapsed={collapsed} />
+        <Button variant="ghost" size="sm" className="mt-auto justify-start" onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-pressed={collapsed}>
+          {collapsed ? <PanelLeftOpen aria-hidden /> : <><PanelLeftClose aria-hidden />Collapse</>}
+        </Button>
+      </aside>
+
+      {drawer ? (
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Dashboard menu">
+          <button className="absolute inset-0 bg-ink/50" aria-label="Close menu" onClick={() => setDrawer(false)} />
+          <div className="absolute inset-y-0 left-0 w-72 bg-surface p-4 shadow-pop">
+            <div className="mb-4 flex items-center justify-between"><Logo /><Button variant="ghost" size="icon" aria-label="Close menu" onClick={() => setDrawer(false)}><X aria-hidden /></Button></div>
+            <NavList role={role} collapsed={false} onNavigate={() => setDrawer(false)} />
+          </div>
+        </div>
+      ) : null}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/95 px-4 backdrop-blur sm:px-6">
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}><Menu aria-hidden /></Button>
+            <span className="font-display text-lg font-semibold capitalize">{role} dashboard</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 place-items-center rounded-full text-ink-muted" aria-hidden><Bell className="size-5" /></span>
+            {user ? <><span className="hidden max-w-40 truncate text-sm font-semibold sm:inline">{user.name}</span><StatusBadge kind="role" value={user.role} /></> : null}
+            <Button asChild variant="outline" size="sm"><Link href="/">Back to site</Link></Button>
+          </div>
+        </header>
+        <main id="main" className="flex-1 p-4 sm:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
