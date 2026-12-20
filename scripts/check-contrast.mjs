@@ -2,7 +2,7 @@
 // Usage: node scripts/check-contrast.mjs   (exit 1 on any failure)
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../src/app/globals.css', 'file://' + process.cwd() + '/scripts/'), 'utf8');
 const raw = new Map([...css.matchAll(/--color-([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 const resolve = (name, depth = 0) => {
   const v = raw.get(name);
@@ -53,7 +53,7 @@ export const PAIRS = [
   ['olive-500', 'surface', 3, 'icon / graphic on cards'],
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && process.argv[1].endsWith('check-contrast.mjs')) {
   let failed = 0;
   for (const [fg, bg, min, what] of PAIRS) {
     const r = ratio(resolve(fg), resolve(bg));
