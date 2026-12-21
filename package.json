@@ -14,11 +14,12 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test -c playwright.mock.config.ts",
     "check:contrast": "node scripts/check-contrast.mjs",
     "scan:secrets": "bash scripts/scan-secrets.sh",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "verify": "npm run typecheck && npm run lint && npm test && npm run check:contrast && npm run build && npm run check:bundle"
+    "verify": "npm run typecheck && npm run lint && npm test && npm run check:contrast && npm run build && npm run check:bundle",
+    "test:e2e:real": "playwright test -c playwright.real.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",
@@ -39,7 +40,7 @@
     "recharts": "^3.11.3",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.5.3",
@@ -60,5 +61,10 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    }
   }
 }
