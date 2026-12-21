@@ -8,7 +8,7 @@ const MOCK = 'http://127.0.0.1:5055';
  * It proves client behaviour only; it is NOT verification of the real krishihaat-server.
  */
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './e2e/mock',
   timeout: 30_000,
   fullyParallel: true,
   reporter: [['list']],
