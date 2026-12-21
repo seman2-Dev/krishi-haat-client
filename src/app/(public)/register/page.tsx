@@ -1,6 +1,7 @@
-import { PlaceholderPage } from '@/components/common/PlaceholderPage';
+import { Suspense } from 'react';
+import { RegisterForm } from '@/components/auth/RegisterForm';
 
 export const metadata = { title: 'Register' };
-export default function Page() {
-  return <PlaceholderPage title="Register" phase="Phase 5" />;
+export default function RegisterPage() {
+  return <Suspense fallback={null}><RegisterForm /></Suspense>;
 }
