@@ -1,23 +1,25 @@
-# Handoff - krishihaat-client, Phase 4
+# Handoff - krishihaat-client, Phase 5
 
-**State:** roadmap Phase 4 (frontend foundation and design system) complete locally. Phases 5-12 not started. Waiting for explicit approval before Phase 5.
+**State:** roadmap Phase 5 (public pages, auth forms, batch browsing) complete locally. Phase 6 (dashboards) and the payment/checkout work are **not started**. Waiting for your explicit approval.
 
 ## You need to do
-1. Push this repo to **your own** GitHub (`git remote add origin <your-repo-url> && git push -u origin main`). I never connect to GitHub.
-2. Create `.env.local` from `.env.example` (no secrets are needed).
-3. (Optional now, needed at Phase 11) import the repo into Vercel (free plan) and set `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL`, `API_ORIGIN` **before the first build** (`API_ORIGIN` is baked into the rewrite at build time). Do not set `ENABLE_STYLEGUIDE` in production.
-4. Replace the footer placeholder contact details before submission.
-5. When ready, push the server too and send me the CI results; MongoDB-dependent rows stay 🟡 until then.
+1. Push this repo to **your own** GitHub (`git remote add origin <url> && git push -u origin main`). I never connect to GitHub.
+2. **Decide on server finding F-1** (`docs/SERVER-FINDINGS.md`): the compiled server cannot start under plain Node because of a Mongoose import. A deploy would crash on boot. I did not touch the server; tell me if I may fix it (5 model files + a CI boot check).
+3. Send me the server CI results and the Vercel POC results when you have them (MongoDB-dependent rows stay 🟡 until then).
+4. Create `.env.local` from `.env.example` (no secrets). For Vercel set `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL`, `API_ORIGIN` **before the first build**. The server's `CORS_ORIGINS` must contain the client origin. Do not set `ENABLE_STYLEGUIDE` in production.
+5. Google login needs real credentials configured on the **server** host (never in this repo or chat) before it can be tested.
+6. Replace the footer placeholder contact details before submission.
 
 ## Verify yourself
-`npm ci && npm run verify && npm run test:e2e`
+`npm ci && npm run verify && npm run test:e2e
+KRISHIHAAT_SERVER_DIR=../krishihaat-server npm run test:e2e:real   # real server code, in-memory storage`
 
-## npm audit (reported, NOT fixed)
-`npm audit` (2026-12-20) reports 3 findings: postcss <= 8.5.22 (high, nested inside `next`), zod < 4.6.6 (high) and one moderate. `npm audit fix --force` would force breaking upgrades (Next major / zod 4), which I did not apply without approval; the server also pins zod 3. I have not assessed exploitability beyond reading the advisory titles. Decide on upgrades in a later phase.
+## npm audit
+Investigated in `docs/SECURITY-AUDIT.md`. Next's nested postcss (4 advisories + the "next" moderate) is cleared by a non-breaking `overrides` entry. One high finding (zod, disputed CVE-2023-54404) remains by decision: no fixed release exists for the unbounded case, the exposure is a visitor's own tab, and arrays are bounded.
 
 ## Known limits
-- E2E uses a mock API; nothing here has been tested against the real server, real BetterAuth/MongoDB, HTTPS cookies or CORS.
-- `/login` and `/register` are placeholders (Phase 5), so the guard's redirect lands on a "Not built yet" page.
-- `framer-motion` and `recharts` are installed but unused until later phases.
+- Tier-2 e2e uses a mock API. Tier-3 e2e uses the real server code but **in-memory storage**; nothing was tested against MongoDB/Atlas, BetterAuth's Mongo adapter, Google, HTTPS cookies or a deployed CORS setup.
+- Ordering/payment are not implemented; the pre-order button is disabled by design.
+- `recharts` is installed but unused until the admin chart (Phase 6).
 - The server's copy of the checklist is one step behind (see `docs/DECISIONS-LOG.md` C-14).
-- Roadmap phases 5 and 6 (public pages/auth forms/dashboards) must exist before the payment-integration phase you described can be built.
+- The payment-integration phase needs Phase 6 (buyer dashboard: orders, payments) first.

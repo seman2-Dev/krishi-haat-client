@@ -3,23 +3,21 @@
 Next.js front end of **KrishiHaat: Farm-to-Home Harvest Pre-Order Platform** (Assignment-10_CAT_0008).
 This repository is **completely independent** of `krishihaat-server` (own `package.json`, dependencies, config and deployment). The two talk only over the documented REST API.
 
-**Current status: roadmap Phase 4 of 12 (frontend foundation and design system) - complete locally.** Phases 5+ (public pages, auth forms, buyer/operator/admin dashboards, payment pages, AI assistant, etc.) are **not built**. Pages for them are honest placeholders (see below). No payment, ordering or catalogue UI exists yet.
+**Current status: roadmap Phase 5 of 12 (public pages, authentication forms, batch browsing) - complete locally.** Phase 6+ (the three dashboards, payment/checkout pages, AI assistant) is **not built**. **There is no payment or order-submission functionality**: the batch page shows a validated order form and a display-only estimate, and its Pre-order button is disabled with an explanation.
 
-## What Phase 4 contains
-- Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS 4, Radix UI primitives, Sonner, Lucide, React Hook Form + Zod (installed, used from Phase 5), Framer Motion and Recharts (installed, not yet used).
-- **Design system** (`src/app/globals.css`, `docs/DESIGN-SYSTEM.md`): forest-green / cream / orange palette, Fraunces + Source Sans 3 (self-hosted), radii, shadows, one status-badge map, scripted WCAG AA contrast check.
-- **Components**: Button, Card, Badge, Skeleton, Toaster, StatusBadge, EmptyState, ErrorState, ConfirmDialog, Navbar (sticky, active route, hamburger, role dropdown), Footer (with the new X logo), PublicShell, DashboardShell (collapsible sidebar, top bar, mobile drawer).
-- **Auth plumbing**: typed `apiFetch` (Bearer JWT, one refresh on 401, zod response validation, error-envelope mapping), in-memory token manager, BetterAuth client, `AuthProvider`/`useAuth`, `AuthGuard`, optimistic `middleware.ts`, open-redirect-safe `next` handling.
-- **System pages**: custom 404 (farm illustration + Back to Home), `loading.tsx`, `error.tsx`, gated `/styleguide`.
+## What exists
+- **Phase 4 foundation:** Next.js 15 (App Router), React 19, strict TypeScript, Tailwind 4 tokens, Radix primitives, Sonner, typed `apiFetch`, in-memory token manager, `AuthProvider`/`AuthGuard`, optimistic `middleware.ts`, Navbar, Footer, dashboard shell, custom 404/loading/error, contrast script.
+- **Phase 5 public site:** home (Framer Motion hero, 6 latest in-stock batches, 4-step How it works, category section), `/batches` (search, category, district, sort, pagination, all in the URL), `/batches/[id]` (all fields, availability bar, farmer summary, role-aware pre-order panel), `/about`.
+- **Phase 5 authentication:** `/register` (buyer or farmer, 64-district select, farm name for farmers, password rules, Google button) and `/login` (safe `next` handling) through the **existing BetterAuth endpoints**; logout from the navbar; logged-in users are redirected away from both pages.
+- **Pre-order panel (display only):** read-only name/email, phone, delivery district, address, quantity with the server's rules mirrored; estimate in integer paisa. The client never sends a price, total or payment status.
 
 ## Routes
 | Route | State |
 |---|---|
-| `/` | minimal honest landing stub (full landing = later phase) |
-| `/batches`, `/ai-assistant`, `/about`, `/login`, `/register` | **placeholder** ("Not built yet") so nav links and guard redirects never 404 |
-| `/dashboard` | role redirector (needs a session) |
-| `/dashboard/user`, `/operator`, `/admin` | guarded shells with placeholder content; sidebar items for unbuilt pages are disabled with a "Soon" marker |
-| `/styleguide` | design-system showcase, **404 unless `ENABLE_STYLEGUIDE=true`** at runtime |
+| `/`, `/about`, `/batches`, `/batches/[id]`, `/login`, `/register` | built (Phase 5) |
+| `/ai-assistant` | placeholder until Phase 8 |
+| `/dashboard`, `/dashboard/{user,operator,admin}` | guarded shells with placeholder content (Phase 6); sidebar items for unbuilt pages are disabled with "Soon" |
+| `/styleguide` | design-system showcase, **404 unless `ENABLE_STYLEGUIDE=true`** |
 | anything else | custom 404 |
 
 ## Setup
@@ -39,7 +37,7 @@ npm run dev                     # http://localhost:3000
 **There are no secrets in this app.** Everything `NEXT_PUBLIC_*` ships to the browser. SSLCommerz, Gemini, ImgBB and database credentials belong to `krishihaat-server` only. `npm run check:bundle` fails if the built bundle contains any.
 
 ## Scripts
-`dev`, `build`, `start`, `typecheck`, `lint`, `test` (Vitest), `test:e2e` (Playwright; builds and starts the app plus a mock API), `check:contrast`, `check:bundle`, `scan:secrets`, `verify` (typecheck + lint + tests + contrast + build + bundle check).
+`dev`, `build`, `start`, `typecheck`, `lint`, `test` (Vitest, mocked), `test:e2e` (Playwright vs a **mock API**), `test:e2e:real` (Playwright vs the **real server code on in-memory storage**; needs `KRISHIHAAT_SERVER_DIR`), `check:contrast`, `check:bundle`, `scan:secrets`, `verify`.
 
 ## How auth works here (details: `docs/DECISIONS-LOG.md`)
 1. `/api/auth/*` is proxied by Next to the server, so the BetterAuth session cookie is first-party.
@@ -52,7 +50,7 @@ npm run dev                     # http://localhost:3000
 - Footer social links point to the generic `https://x.com/` and `https://facebook.com/`.
 
 ## Evidence levels
-See `docs/TESTING.md`. Short version: unit/component tests, lint, typecheck, build, contrast, bundle and secret scans are **LOCAL-VERIFIED**. Playwright runs against a **mock API** (`e2e/mock-api.mjs`) and proves client behaviour only - it is **not** verification of the real server, BetterAuth on MongoDB, deployment, CORS or cookies over HTTPS.
+See `docs/TESTING.md`. Three tiers are kept apart: mocked unit/component tests, mock-API e2e, and e2e against the **real server code with in-memory storage** (never MongoDB). **Not verified:** MongoDB/Atlas, BetterAuth on the Mongo adapter, Google login, SSLCommerz, Vercel, HTTPS cookies/CORS in production. The compiled server currently cannot start under plain Node (`docs/SERVER-FINDINGS.md` F-1).
 
 ## Documentation
-`docs/REQUIREMENTS-CHECKLIST.md` (200 rows, canonical for client rows), `docs/DECISIONS-LOG.md`, `docs/DESIGN-SYSTEM.md`, `docs/TESTING.md`, `HANDOFF.md`. API contract and architecture live in `krishihaat-server/docs/`.
+`docs/REQUIREMENTS-CHECKLIST.md` (200 rows, canonical for client rows), `docs/DECISIONS-LOG.md`, `docs/DESIGN-SYSTEM.md`, `docs/TESTING.md`, `docs/SECURITY-AUDIT.md` (npm audit), `docs/SERVER-FINDINGS.md`, `HANDOFF.md`. API contract and architecture live in `krishihaat-server/docs/`.
