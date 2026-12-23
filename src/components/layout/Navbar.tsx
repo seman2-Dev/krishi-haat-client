@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as Dropdown from '@radix-ui/react-dropdown-menu';
-import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
+import { ChevronDown, LayoutDashboard, LogOut, Menu, MoveRight, X } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useAuth } from '@/components/auth/AuthProvider';
@@ -55,13 +55,20 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur" data-testid="site-navbar">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-cream-200 bg-cream-50/95 backdrop-blur-xl" data-testid="site-navbar">
+      <div className="border-b border-forest-800 bg-forest-900 text-cream-50">
+        <div className="container-page flex h-8 items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[.12em] sm:text-[11px]">
+          <span className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-orange-500" />The KrishiHaat field journal</span>
+          <span className="hidden text-cream-200 sm:inline">Grown close · Shared fairly · Reserved in season</span>
+          <Link href="/about" className="inline-flex items-center gap-1 text-olive-300 transition-colors hover:text-cream-50">Our story <MoveRight aria-hidden className="size-3" /></Link>
+        </div>
+      </div>
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {PUBLIC_NAV.map((l) => (
             <Link key={l.href} href={l.href} aria-current={isActive(pathname, l.href) ? 'page' : undefined}
-              className={cn('rounded-md px-3 py-2 text-sm font-semibold hover:bg-muted', isActive(pathname, l.href) ? 'bg-secondary text-forest-800' : 'text-foreground')}>{l.label}</Link>
+              className={cn('rounded-full px-4 py-2 text-sm font-semibold transition-colors hover:bg-cream-100', isActive(pathname, l.href) ? 'bg-forest-900 text-cream-50 hover:bg-forest-800' : 'text-foreground')}>{l.label}</Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -79,7 +86,7 @@ export function Navbar() {
         </div>
       </div>
       {open ? (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border bg-background md:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-cream-200 bg-cream-50 md:hidden">
           <ul className="container-page flex flex-col gap-1 py-3">
             {PUBLIC_NAV.map((l) => (
               <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} aria-current={isActive(pathname, l.href) ? 'page' : undefined}

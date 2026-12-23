@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { CROP_CATEGORIES } from '@/lib/constants/geo';
 import { CONTACT, QUICK_LINKS } from '@/lib/constants/nav';
 import { Logo } from './Logo';
@@ -8,6 +8,12 @@ import { FacebookIcon, XIcon } from './SocialIcons';
 export function Footer({ year = new Date().getFullYear() }: { year?: number }) {
   return (
     <footer className="mt-auto bg-forest-900 text-cream-100" data-testid="site-footer">
+      <div className="border-b border-forest-800 bg-olive-100 text-forest-900">
+        <div className="container-page flex flex-wrap items-center justify-between gap-4 py-5 sm:py-6">
+          <p className="font-display text-xl font-medium sm:text-2xl">A better food story starts <span className="italic">at the farm.</span></p>
+          <Link href="/batches" className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-4 py-2 text-sm font-semibold text-cream-50 transition-colors hover:bg-forest-800">Find your next harvest <ArrowUpRight aria-hidden className="size-4" /></Link>
+        </div>
+      </div>
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <Logo inverted />

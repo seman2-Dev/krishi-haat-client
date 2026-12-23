@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /** The ONE button system for the whole app. */
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-px disabled:pointer-events-none disabled:opacity-55 disabled:hover:translate-y-0 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ export const buttonVariants = cva(
         destructive: 'bg-destructive text-destructive-foreground hover:bg-red-700/90',
         link: 'text-primary underline-offset-4 hover:underline',
       },
-      size: { sm: 'h-9 px-3', md: 'h-11 px-5', lg: 'h-12 px-7 text-base', icon: 'size-10' },
+      size: { sm: 'h-9 rounded-lg px-3', md: 'h-11 px-5', lg: 'h-12 rounded-full px-7 text-base', icon: 'size-10' },
     },
     defaultVariants: { variant: 'primary', size: 'md' },
   },

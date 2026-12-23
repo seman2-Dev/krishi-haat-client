@@ -12,14 +12,23 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { STATUS_MAPS, type StatusKind } from '@/lib/constants/status';
+import { Hero } from '@/components/home/Hero';
+import { HarvestCollections } from '@/components/home/HarvestCollections';
+import { LatestBatches } from '@/components/home/LatestBatches';
 
 export function StyleguideView() {
   const [open, setOpen] = useState(false);
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
+      <Hero />
       <main id="main" className="container-page flex-1 space-y-10 py-10">
-        <h1 className="text-h1 font-bold">KrishiHaat design system</h1>
+        <header className="border-b border-cream-300 pb-5"><p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[.18em] text-olive-700">Visual preview · Field Ledger</p><h1 className="text-display font-semibold">KrishiHaat <span className="italic text-forest-600">design system</span></h1><p className="mt-2 max-w-2xl text-muted-foreground">An editorial harvest journal with a practical, accessible market at its center.</p></header>
+        <section aria-labelledby="sg-palette" className="space-y-3"><h2 id="sg-palette" className="text-h2 font-semibold">Palette</h2><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{[
+          ['Night grove', 'bg-forest-900', '#0e3019'], ['Forest', 'bg-forest-700', '#1b5530'], ['Paper', 'bg-cream-50', '#fbf8ef'], ['Grain', 'bg-cream-100', '#f8f2e4'], ['Citrus', 'bg-citrus-300', '#d5e66a'], ['Clay', 'bg-orange-700', '#a8480a'],
+        ].map(([name, color, hex]) => <div key={name} className="overflow-hidden rounded-xl border border-cream-200 bg-surface"><div className={`h-14 ${color}`} /><div className="p-3"><p className="text-sm font-semibold">{name}</p><p className="font-mono text-[10px] text-muted-foreground">{hex}</p></div></div>)}</div></section>
+        <section aria-labelledby="sg-photography" className="space-y-4"><div><p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[.18em] text-olive-700">Photo direction</p><h2 id="sg-photography" className="text-h2 font-semibold">The harvest, in its own light.</h2></div><HarvestCollections /></section>
+        <section aria-labelledby="latest-h"><LatestBatches /></section>
         <section aria-labelledby="sg-buttons" className="space-y-3">
           <h2 id="sg-buttons" className="text-h2 font-semibold">Buttons</h2>
           <div className="flex flex-wrap gap-3">

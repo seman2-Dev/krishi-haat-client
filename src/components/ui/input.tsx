@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-const base = 'h-11 w-full rounded-md border border-border bg-surface px-3 text-base text-foreground placeholder:text-ink-muted/80 disabled:opacity-60 aria-[invalid=true]:border-destructive';
+const base = 'h-11 w-full rounded-lg border border-cream-300 bg-surface px-3 text-base text-foreground shadow-[0_1px_1px_rgb(27_42_32_/_0.03)] transition-[border-color,box-shadow] duration-200 placeholder:text-ink-muted/80 hover:border-olive-500 focus-visible:border-forest-500 focus-visible:shadow-[0_0_0_3px_rgb(47_125_71_/_0.12)] disabled:opacity-60 aria-[invalid=true]:border-destructive';
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...p }, ref) {
   return <input ref={ref} className={cn(base, className)} {...p} />;
