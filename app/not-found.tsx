@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main id="main" className="not-found wrap"><span className="not-found-sun">✳</span><p className="eyebrow">FIELD NOTE / 404</p><h1>Well, this<br/>patch is <em>quiet.</em></h1><p>We couldn’t find the page you were looking for. Let’s head back to where the good things are growing.</p><Link className="button button-dark" href="/">Back to the field ↗</Link></main>; }
