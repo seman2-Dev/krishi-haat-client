@@ -429,3 +429,9 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;op
 :root[data-theme="dark"] .form-fields input::placeholder,:root[data-theme="dark"] .filter-bar input::placeholder{color:#aeb9aa}
 :root[data-theme="dark"] .mobile-app-section,:root[data-theme="dark"] .grower-cta{background:#26362b}
 @media(prefers-reduced-motion:reduce){.home-feature::before,.home-feature::after,.ticker-track,.brand-mark .brand-leaf,.cta-produce,.app-art-produce,.hero-slide,.hero-slide img{animation:none!important;transition:none!important}}
+.nav-cart{display:inline-flex;align-items:center;gap:6px;color:var(--forest);font:650 10px var(--font-geist-mono),monospace;transition:color .2s,transform .2s}
+.nav-cart:hover{color:var(--leaf);transform:translateY(-1px)}
+.cart-icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .nav-cart{color:#d5e5bf}
+:root[data-theme="dark"] .nav-cart:hover{color:var(--lime)}
+@media(max-width:700px){.nav-cart span{display:none}.cart-icon{width:19px;height:19px}}
