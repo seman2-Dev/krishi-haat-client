@@ -436,6 +436,9 @@ body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;op
 :root[data-theme="dark"] .nav-cart:hover{border-color:#a8c58a;background:#344838;color:var(--lime)}
 @media(max-width:700px){.nav-cart{width:36px;height:36px}.cart-icon{width:19px;height:19px}}
 .ticker{background:linear-gradient(105deg,#c9dc7b 0%,#e3ebb1 48%,#c3d675 100%);border-color:#38513b}
+.hero-card-image{opacity:0;transform:scale(1.045);transition:opacity .8s ease,transform 5.6s linear}
+.hero-card-image.is-active{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.hero-card-image{transition:none!important;transform:none!important}}
 .ticker-track{gap:25px}
 .ticker-track .ticker-mark{width:27px;height:27px;display:inline-grid;place-items:center;border:1px solid #34513a35;border-radius:50%;background:#f8f5df;box-shadow:0 2px 7px #253a281d;font-size:15px;line-height:1}
 :root[data-theme="dark"] .ticker{background:linear-gradient(105deg,#9daf5e 0%,#bfce7c 48%,#98aa54 100%);border-color:#344636}

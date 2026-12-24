@@ -7,8 +7,11 @@ import { useEffect, useState } from "react";
 const slides = [
   { image: "/images/vegetables.png", alt: "A colourful spread of fresh vegetables at market", caption: "THE GARDEN / READY TO GATHER", stamp: "garden\ndays", tag: "01 / GARDEN" },
   { image: "/images/mangoes.webp", alt: "A pile of ripe mangoes, ready for the season", caption: "THE ORCHARD / RAJSHAHI", stamp: "mango\nseason", tag: "02 / ORCHARD" },
-  { image: "/images/kie-ker-tomato-1561565_1920.jpg", alt: "Ripe tomatoes growing on the vine", caption: "THE FIELD / PICKED WITH CARE", stamp: "tomato\ntime", tag: "03 / FIELD" },
-  { image: "/images/desertrose7-beetroot-687251_1920.jpg", alt: "Fresh beetroot just gathered from the soil", caption: "THE PATCH / GROWN CLOSE BY", stamp: "rooted\nhere", tag: "04 / PATCH" },
+  { image: "/images/chinigura-rice.webp", alt: "A close view of fragrant Chinigura rice grains", caption: "THE GRAIN / GROWN CLOSE BY", stamp: "grain\nseason", tag: "03 / GRAIN" },
+  { image: "/images/hilsa-fish.png", alt: "Fresh Hilsa fish from a local river catch", caption: "THE RIVER / CAUGHT WITH CARE", stamp: "river\ncatch", tag: "04 / FISH" },
+  { image: "/images/honey-unsplash.jpg", alt: "Golden local honey gathered for the season", caption: "THE APIARY / A SWEETER SEASON", stamp: "golden\nharvest", tag: "05 / HONEY" },
+  { image: "/images/turmeric-unsplash.jpg", alt: "Fresh turmeric roots from the spice harvest", caption: "THE SPICE PATCH / ROOTED HERE", stamp: "rooted\nspice", tag: "06 / SPICE" },
+  { image: "/images/chiken-meat.jpg", alt: "Fresh chicken from the local meat market", caption: "THE FARM / RAISED WITH CARE", stamp: "farm\nfresh", tag: "07 / MEAT" },
 ];
 
 export function AnimatedHero() {
