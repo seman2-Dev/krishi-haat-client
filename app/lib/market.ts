@@ -17,6 +17,7 @@ export type Batch = {
 
 const apiBase = (process.env.KRISHIHAAT_API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
 const localProduceImages: Record<string, string> = {
+  rice: "/images/rice-field-unsplash.jpg", fish: "/images/fish-market-unsplash.jpg",
   "miniket rice": "/images/rice-field-unsplash.jpg", hilsa: "/images/hilsa-unsplash.jpg", "sundarbans honey": "/images/honey-unsplash.jpg",
   "himsagar mango": "/images/mangoes.webp", litchi: "/images/litchi-unsplash.jpg", brinjal: "/images/eggplant-unsplash.jpg", eggplant: "/images/eggplant-unsplash.jpg",
   tomato: "/images/kie-ker-tomato-1561565_1920.jpg", "green chilli": "/images/green-chilli-unsplash.jpg", peach: "/images/alicja-peaches-3529802_1920.jpg",

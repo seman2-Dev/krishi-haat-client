@@ -28,7 +28,13 @@ export default function Home() {
 
 async function HarvestSection() {
   const market = await getBatches("limit=6&sort=latest&inStock=true");
-  const harvests = market?.batches ?? [];
+  const seenTitles = new Set<string>();
+  const harvests = (market?.batches ?? []).filter((item) => {
+    const title = item.title.trim().toLocaleLowerCase();
+    if (seenTitles.has(title)) return false;
+    seenTitles.add(title);
+    return true;
+  });
   return <section className="harvest-section wrap"><div className="section-heading"><div><SectionLabel number="01 / IN SEASON">A good place to begin</SectionLabel><h2>From the field,<br/><em>with feeling.</em></h2></div><div className="heading-aside"><p>These aren’t just things to eat. They’re a patch of earth, a family’s work, and a season that can’t be rushed.</p><Link className="under-link" href="/batches">See everything growing <span>↗</span></Link></div></div>
     {harvests.length ? <div className="harvest-grid">{harvests.map((item, i) => <article className="harvest-card harvest-mango" key={item.id}><Link className="harvest-image" href={`/batches/${item.id}`} aria-label={`Browse ${item.title}`}><Image className="harvest-image-main" src={item.image} alt={item.title} fill unoptimized sizes="(max-width: 700px) 90vw, (max-width: 980px) 45vw, 25vw"/><span className="harvest-tag">{item.category.toUpperCase()} / {item.district.toUpperCase()}</span><span className="image-arrow">↗</span><span className="image-index">{String(i + 1).padStart(2, "0")} / {String(harvests.length).padStart(2, "0")}</span></Link><div className="harvest-card-body"><div><h3><span className="harvest-product-icon" aria-hidden="true">{produceIcon(item.cropName)}</span>{item.title}</h3><p>{item.district} <span>·</span> {displayDate(item.harvestDay)}</p></div><strong>৳{item.pricePerKg}<small> / kg</small></strong></div><div className="harvest-card-foot"><span><i className="live-dot"></i> {item.canOrder ? "Pre-order window open" : "Harvest details"}</span><Link href={`/batches/${item.id}`}>SEE HARVEST <span>↗</span></Link></div></article>)}</div> : <p className="empty-harvest">{market ? "No open harvests are listed right now. Please check back soon." : "The harvest market is temporarily unavailable. Please try again shortly."}</p>}
     <div className="harvest-bottom"><span>GOOD THINGS TAKE THEIR SEASON.</span><span>{harvests.length ? `01—${String(harvests.length).padStart(2, "0")} / A FEW THAT ARE COMING` : "THE MARKET WILL RETURN SOON"}</span></div>
