@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(()=>{try{const saved=localStorage.getItem("krishihaat-theme");const theme=saved==="light"||saved==="dark"?saved:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme}catch{document.documentElement.dataset.theme="light"}})();` }} />
+      </head>
       <body className="min-h-full flex flex-col"><a className="skip-link" href="#main">Skip to content</a><WaterDroplets /><SiteHeader />{children}<SiteFooter /><WelcomePopup /><SupportAgent /></body>
     </html>
   );

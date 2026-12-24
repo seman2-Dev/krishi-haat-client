@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return <>
@@ -7,7 +8,7 @@ export function SiteHeader() {
       <div className="header-main wrap">
         <Link className="brand" href="/" aria-label="KrishiHaat home"><span className="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path className="brand-basket-handle" d="M10 21c1-8 4.5-12 10-12s9 4 10 12"/><circle className="brand-fruit-berry" cx="13" cy="16" r="4.2"/><circle className="brand-fruit-orange" cx="22" cy="14.5" r="5.3"/><path className="brand-leaf" d="M23 9c3.3-5 7.2-4.8 9.2-3.8-.5 4.1-3.1 6.3-8.1 6.1Z"/><path className="brand-carrot" d="M28 14c3.1.2 4.3 2.2 3.4 4.7l-4.1 5-1.5-6.2c-.5-2 0-3.3 2.2-3.5Z"/><path className="brand-basket" d="M6.5 20.5h27l-3.2 12H9.7l-3.2-12Z"/><path className="brand-basket-lines" d="M12 22.5 14 30m6-7.5V30m6-7.5L24 30M8.5 26.5h23"/></svg></span><span className="brand-type">Krishi<span>Haat</span><small>FROM OUR FIELDS, WITH CARE</small></span></Link>
         <form action="/batches" className="header-search"><label className="sr-only" htmlFor="site-search">Search this season’s harvest</label><input id="site-search" name="search" placeholder="Find mangoes, growers, good things…"/><button aria-label="Search">⌕</button></form>
-        <div className="header-actions"><Link className="text-link" href="/login">Log in</Link><Link className="button button-dark button-small" href="/register">Join the harvest <span>↗</span></Link></div>
+        <div className="header-actions"><ThemeToggle/><Link className="text-link" href="/login">Log in</Link><Link className="button button-dark button-small" href="/register">Join the harvest <span>↗</span></Link></div>
         <details className="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><nav><Link href="/">Home</Link><Link className="mobile-shop-link" href="/batches"><BasketIcon/>Harvest market</Link><Link href="/about">Our story</Link><Link href="/assistant">Ask the harvest desk</Link><Link href="/login">Log in</Link></nav></details>
       </div>
       <nav className="main-nav wrap" aria-label="Main navigation"><div className="nav-links"><Link className="nav-shop-link" href="/batches"><BasketIcon/>The harvest market <span>↗</span></Link><Link href="/about">Our story</Link><Link href="/assistant">Harvest desk <span className="nav-new">ASK US</span></Link></div><Link className="nav-season" href="/batches">Now gathering · Summer ’26 <span>↗</span></Link></nav>
