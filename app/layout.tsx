@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "./components/site-shell";
+import { ClientSiteHeader } from "./components/client-site-header";
 import { WelcomePopup } from "./components/welcome-popup";
-import { WaterDroplets } from "./components/water-droplets";
+import { SeasonalAtmosphere } from "./components/seasonal-atmosphere";
 import { SupportAgent } from "./components/support-agent";
+import { AuthProvider } from "./lib/auth-context";
+import { ToastProvider } from "./components/toast-context";
 
 export const metadata: Metadata = {
   title: { default: "KrishiHaat — Good food has a way home", template: "%s · KrishiHaat" },
@@ -14,9 +18,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(()=>{try{const saved=localStorage.getItem("krishihaat-theme");const theme=saved==="light"||saved==="dark"?saved:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme}catch{document.documentElement.dataset.theme="light"}})();` }} />
       </head>
-      <body className="min-h-full flex flex-col"><a className="skip-link" href="#main">Skip to content</a><WaterDroplets /><SiteHeader />{children}<SiteFooter /><WelcomePopup /><SupportAgent /></body>
+      <body className="min-h-full flex flex-col"><AuthProvider><ToastProvider><a className="skip-link" href="#main">Skip to content</a><SeasonalAtmosphere /><Suspense fallback={<SiteHeader/>}><ClientSiteHeader /></Suspense>{children}<SiteFooter /><WelcomePopup /><SupportAgent /></ToastProvider></AuthProvider></body>
     </html>
   );
 }

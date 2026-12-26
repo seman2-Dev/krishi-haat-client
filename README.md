@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KrishiHaat
 
-## Getting Started
+KrishiHaat is a farm-to-home harvest pre-order platform for Assignment-10 CAT_0008. Buyers can discover seasonal harvest batches, reserve produce, pay through the server's Stripe Checkout flow, and track their orders. Verified operators manage harvests and orders; admins manage crops, users, and platform activity.
 
-First, run the development server:
+## Project status
+
+- The client and API are separate repositories. The server's `docs/API-CONTRACT.md` is the canonical REST contract.
+- The application has not been deployed. Add the production client URL here after deployment and verification.
+- No administrator credentials are stored in this repository. Provision an admin using the server's documented `bootstrap-admin` command and keep credentials in the deployment environment.
+- External integrations (production database, Stripe, Google sign-in, Gemini, and image hosting) require configuration and have not been validated against production services.
+
+## Features
+
+- Seasonal harvest browsing with search, category and district filters, sorting, pagination, and batch details.
+- Buyer and operator registration, sign-in, profile management, role-based dashboards, and order tracking.
+- Operator batch management and buyer/order views; admin crop, operator verification, user, and batch views.
+- Pre-order checkout and payment outcome screens backed by server order status.
+- Gemini-powered Harvest Desk for general questions and signed-in buyer assistance.
+- Responsive layouts, accessible form feedback, loading and empty states.
+
+## Stack
+
+- `next` 16, `react` / `react-dom` 19, and `typescript`
+- `tailwindcss` 4 and `@tailwindcss/turbopack`
+- `eslint` 10 and `eslint-config-next`
+
+## Local setup
+
+Run these commands from `krishihaat-client/`:
 
 ```bash
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The client runs at [http://localhost:3000](http://localhost:3000). Start the server separately as documented in `../krishihaat-server/README.md`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Configure `.env.local` as needed:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:5000
+API_REWRITE_TARGET=http://localhost:5000
+```
 
-## Learn More
+`NEXT_PUBLIC_API_URL` is public browser configuration, not a secret. Set both variables to the server's origin in deployment; do not include a trailing `/api`. `API_REWRITE_TARGET` routes `/api/auth/*` through the client origin so BetterAuth cookies remain first-party. Keep database, authentication, payment, AI, and image-host credentials only in the server environment. Never commit `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+## Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev       # Start the development server
+npm run lint      # Run ESLint
+npx tsc --noEmit  # Type-check
+npm run build     # Create a production build
+npm start         # Serve the production build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `../krishihaat-server/docs/TESTING.md` for the project evidence tiers and limitations. A successful build does not verify production services.
