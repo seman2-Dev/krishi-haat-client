@@ -16,12 +16,11 @@ const slides = [
   { image: "/images/bif.jpg", alt: "Fresh beef from the local meat market", caption: "THE MARKET / SOURCED WITH CARE", stamp: "good\nfrom here", tag: "09 / MEAT", shortLabel: "Good food, nearby" },
 ];
 
-const promoSlides = [slides[3], slides[7]];
-const miniCardSlides = [
-  [slides[0], slides[1], slides[2]],
-  [slides[4], slides[5], slides[7]],
-  [slides[6], slides[8], slides[0]],
+const promoSlides = [
+  { product: slides[3], title: "Fresh from the river" },
+  { product: slides[7], title: "Raised with care" },
 ];
+const miniCards = [slides[0], slides[4], slides[6]];
 
 export function AnimatedHero() {
   const [active, setActive] = useState(0);
@@ -47,7 +46,6 @@ export function AnimatedHero() {
   }
 
   const promo = promoSlides[active % promoSlides.length];
-  const miniCards = miniCardSlides.map((group, index) => group[(active + index) % group.length]);
   const categories = [["🥭", "Fruit"], ["🥬", "Vegetable"], ["🌾", "Rice & Grain"], ["🐟", "Fish"], ["🥩", "Meat"], ["🍯", "Honey & Dairy"], ["🌶️", "Spice"]];
   return <section className="home-feature" aria-labelledby="hero-title" aria-roledescription="carousel">
     <div className="market-hero-layout">
@@ -55,9 +53,9 @@ export function AnimatedHero() {
       <div className="hero-banner-area">
         <div className="hero-banner-top">
           <div className="hero-carousel-panel"><div className="hero-slides" aria-live="off">{slides.map((slide, index) => <div className={`hero-slide${active === index ? " is-active" : ""}`} key={slide.image} aria-hidden={active !== index}><Image src={slide.image} alt={active === index ? slide.alt : ""} fill priority={index === 0} sizes="(max-width: 700px) 100vw, 55vw"/></div>)}</div><div className="hero-image-wash"/><div className="hero-banner-copy"><p className="home-feature-kicker"><span className="live-dot"/> THE NEXT HARVEST IS TAKING SHAPE</p><h1 id="hero-title">Good food has<br/><em>a way home.</em></h1><p>Know who grew it. Know when it’s picked. Bring more meaning to what’s on the table.</p><Link className="button button-orange" href="/batches">Find your next harvest <span>↗</span></Link></div><div className="feature-season-stamp" aria-hidden="true"><span>THIS IS</span><b>{slides[active].stamp.split("\n").map((line, index) => <span key={line}>{index > 0 && <br/>}{line}</span>)}</b><span>{slides[active].tag}</span></div><div className="hero-controls" aria-label="Hero photo controls"><button type="button" onClick={() => move(-1)} aria-label="Previous hero photo">←</button><div className="hero-dots" role="group" aria-label="Choose a hero photo">{slides.map((slide,index)=><button type="button" key={slide.tag} className={index===active?"active":""} aria-label={`Show photo ${index+1}: ${slide.tag}`} aria-pressed={index===active} onClick={()=>setActive(index)}/>)}</div><button type="button" onClick={() => move(1)} aria-label="Next hero photo">→</button><button type="button" className="hero-pause" onClick={() => setPaused(value=>!value)} aria-label={paused?"Play hero photos":"Pause hero photos"}>{paused?"▶":"Ⅱ"}</button></div></div>
-          <Link className="hero-promo-tile" href="/batches">{promoSlides.map((product) => <Image className={`hero-card-image${promo === product ? " is-active" : ""}`} key={product.image} src={product.image} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 100vw, 34vw"/>)}<span>{promo.caption}</span><b>{promo.shortLabel}</b><i>EXPLORE THE HARVEST ↗</i></Link>
+          <Link className="hero-promo-tile" href="/batches">{promoSlides.map(({ product }) => <Image className={`hero-card-image${promo.product === product ? " is-active" : ""}`} key={product.image} src={product.image} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 100vw, 34vw"/>)}<span className="hero-offer-badge" key={`offer-${promo.product.tag}`}>SEASONAL OFFER</span><div className="hero-offer-copy" key={promo.product.tag}><span>{promo.product.caption}</span><b>{promo.title}</b><i>EXPLORE THE HARVEST ↗</i></div></Link>
         </div>
-        <div className="hero-banner-bottom">{miniCards.map((product, index) => <Link className="hero-mini-banner" href="/batches" key={`mini-${index}`}>{miniCardSlides[index].map((image) => <Image className={`hero-card-image${product === image ? " is-active" : ""}`} key={image.image} src={image.image} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 30vw, 22vw"/>)}<span>{product.tag}</span><b>{product.shortLabel}</b></Link>)}</div>
+        <div className="hero-banner-bottom">{miniCards.map((product) => <Link className="hero-mini-banner" href="/batches" key={product.tag}><Image src={product.image} alt="" aria-hidden="true" fill sizes="(max-width: 700px) 30vw, 22vw"/><span>{product.tag}</span><b>{product.shortLabel}</b></Link>)}</div>
       </div>
     </div>
   </section>;
