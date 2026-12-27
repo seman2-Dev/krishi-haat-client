@@ -40,9 +40,15 @@ export function DashboardFrame({ role, children }: { role: AccountRole; children
     if (status === "signed-in" && account && account.role !== role) router.replace(dashboardPath(account.role));
   }, [account, pathname, role, router, status]);
 
-  if (status === "error") return <main id="main" className="dashboard-status wrap" role="alert">Unable to verify your session: {error}</main>;
+  if (status === "error") return <>
+    <main id="main" className="dashboard-status wrap" role="alert">Unable to verify your session: {error}</main>
+    <div hidden aria-hidden="true">{children}</div>
+  </>;
   if (status !== "signed-in" || !account || account.role !== role) {
-    return <main id="main" className="dashboard-status wrap" aria-live="polite"><span className="market-loading"/>Checking your account…</main>;
+    return <>
+      <main id="main" className="dashboard-status wrap" aria-live="polite"><span className="market-loading"/>Checking your account…</main>
+      <div hidden aria-hidden="true">{children}</div>
+    </>;
   }
 
   return <main id="main" className="dashboard-app">
