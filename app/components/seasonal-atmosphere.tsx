@@ -24,7 +24,10 @@ function getSeason(): Season {
 export function SeasonalAtmosphere() {
   const [season, setSeason] = useState<Season | null>(null);
 
-  useEffect(() => setSeason(getSeason()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setSeason(getSeason()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   if (!season) return null;
 
